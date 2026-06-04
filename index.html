@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>電輔車系統安裝示意圖 (銷售資訊 PDF)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- 引入高質感字型與 FontAwesome 圖示 -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <style>
+        /* A4 橫式列印嚴格規範 */
+        @page { 
+            size: A4 landscape; 
+            margin: 0; 
+        }
+        * { 
+            box-sizing: border-box; 
+            -webkit-print-color-adjust: exact; 
+            print-color-adjust: exact;
+        }
+        body { 
+            margin: 0; 
+            padding: 0; 
+            width: 297mm; 
+            height: 210mm; 
+            background-color: #f8fafc; 
+            font-family: 'Noto Sans TC', 'Poppins', sans-serif;
+            color: #0f172a;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            overflow: hidden;
+        }
+
+        /* 頂部科技裝飾條 */
+        .header-stripe {
+            height: 4mm;
+            background: linear-gradient(90deg, #dc2626 0%, #2563eb 50%, #10b981 100%);
+            width: 100%;
+        }
+
+        /* 主包裝容器 */
+        .wrapper {
+            padding: 6mm 10mm 6mm 10mm;
+            display: flex;
+            flex-direction: column;
+            height: calc(210mm - 4mm);
+            justify-content: space-between;
+        }
+
+        /* 呼吸燈特效：用於實車圖上的 A, B, C, D, E 標記點 */
+        @keyframes pulse-red {
+            0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.7); }
+            50% { transform: scale(1.15); box-shadow: 0 0 0 8px rgba(220, 38, 38, 0); }
+        }
+        .hotspot-glow {
+            animation: pulse-red 2s infinite ease-in-out;
+        }
+
+        /* 卡片滑鼠懸停微調 */
+        .hover-trigger:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            border-color: #cbd5e1;
+        }
+
+        /* 調整列印時的背景與邊界保護 */
+        @media print {
+            body {
+                background-color: #ffffff;
+            }
+            .no-print {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header-stripe"></div>
+
+    <div class="wrapper">
+        
+        <!-- 頂部銷售抬頭 -->
+        <header class="flex justify-between items-center border-b-2 border-slate-200 pb-2 mb-2">
+            <div class="title-group">
+                <h1 class="text-2xl font-black text-slate-900 tracking-tight flex items-center gap-2">
+                    電動輔助自行車套件 <span class="text-blue-600">安裝位置示意圖</span>
+                </h1>
+                <p class="text-xs text-slate-500 font-medium">
+                    依照實際車架幾何（水平上管）配置 
+                    <span class="text-slate-400 mx-2">|</span> 
+                    極簡外掛式升級 · 輕量化美學與智慧電助力完美合一
+                </p>
+            </div>
+            <div class="badge bg-red-50 text-red-600 border border-red-200 px-3 py-1 rounded-md text-xs font-bold flex items-center gap-1.5 shadow-sm">
+                <span class="w-2 h-2 rounded-full bg-red-600 animate-ping"></span>
+                Evelox 智慧動力核心系統
+            </div>
+        </header>
+
+        <!-- 三欄主要版面 -->
+        <div class="grid grid-cols-12 gap-4 flex-grow items-stretch min-height-0">
+            
+            <!-- 左欄：A, B, C 組件說明 -->
+            <div class="col-span-3 flex flex-direction flex-col justify-between h-full">
+                <div class="text-[10pt] font-extrabold text-slate-400 uppercase tracking-wider mb-2 flex items-center gap-1.5">
+                    <i class="fa-solid fa-circle-info text-blue-600"></i> 控制與感應核心
+                </div>
+                
+                <div class="space-y-2 flex-grow flex flex-col justify-between">
+                    <!-- A. 智能車錶 -->
+                    <div class="hover-trigger bg-white border border-slate-100 rounded-lg p-2.5 transition-all duration-200 relative pl-4 border-l-4 border-l-blue-500 shadow-sm">
+                        <div class="flex justify-between items-center mb-0.5">
+                            <strong class="text-sm font-bold text-slate-900">A. 智能車錶 (顯示器)</strong>
+                            <span class="text-[9pt] font-extrabold bg-blue-500 text-white rounded-full w-4.5 h-4.5 flex items-center justify-center">A</span>
+                        </div>
+                        <p class="text-[8.5pt] text-slate-600 leading-snug">
+                            安裝於車把上，顯示速度、電量、輔助模式、里程等資訊，並進行系統操作設定。
+                        </p>
+                    </div>
+
+                    <!-- B. 中軸力矩傳感器 -->
+                    <div class="hover-trigger bg-white border border-slate-100 rounded-lg p-2.5 transition-all duration-200 relative pl-4 border-l-4 border-l-emerald-500 shadow-sm">
+                        <div class="flex justify-between items-center mb-0.5">
+                            <strong class="text-sm font-bold text-slate-900">B. 力矩傳感器 (中軸)</strong>
+                            <span class="text-[9pt] font-extrabold bg-emerald-500 text-white rounded-full w-4.5 h-4.5 flex items-center justify-center">B</span>
+                        </div>
+                        <p class="text-[8.5pt] text-slate-600 leading-snug">
+                            安裝於中軸（五通）位置，精密偵測騎士踩踏施力大小，提供最自然、線性的輔助輸出。
+                        </p>
+                    </div>
+
+                    <!-- C. 控制器 -->
+                    <div class="hover-trigger bg-white border border-slate-100 rounded-lg p-2.5 transition-all duration-200 relative pl-4 border-l-4 border-l-amber-500 shadow-sm">
+                        <div class="flex justify-between items-center mb-0.5">
+                            <strong class="text-sm font-bold text-slate-900">C. 控制器 (電池支架底座)</strong>
+                            <span class="text-[9pt] font-extrabold bg-amber-500 text-white rounded-full w-4.5 h-4.5 flex items-center justify-center">C</span>
+                        </div>
+                        <p class="text-[8.5pt] text-slate-600 leading-snug">
+                            固定於下管或座管，作為系統運算與電力控制的核心大腦，並整合為電池支架底座。
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 中欄：實車大圖展示區 (搭載動態感應標記) -->
+            <div class="col-span-6 bg-white border border-slate-200 rounded-xl p-2 flex flex-col items-center justify-center relative overflow-hidden shadow-sm">
+                <!-- 實車背景圖 -->
+                <img class="w-full h-full object-contain rounded-lg" src="evelox_ebike.jpg" alt="Evelox 電助車實車展示" onerror="this.src='https://placehold.co/800x500/f1f5f9/475569?text=evelox_ebike.jpg+Not+Found'">
+                
+                <!-- 浮動動態標記點 (Hotspots) - 完美契合原圖標註位置 -->
+                <!-- A: 智能車錶 (車把位置) -->
+                <div class="absolute hotspot-glow bg-red-600 hover:bg-red-700 text-white font-extrabold text-[10px] rounded-full w-6 h-6 flex items-center justify-center border-2 border-white shadow-md cursor-pointer transition-colors" style="top: 12%; left: 31%;">
+                    A
+                </div>
+                <!-- B: 中軸力矩傳感器 (五通中軸) -->
+                <div class="absolute hotspot-glow bg-red-600 hover:bg-red-700 text-white font-extrabold text-[10px] rounded-full w-6 h-6 flex items-center justify-center border-2 border-white shadow-md cursor-pointer transition-colors" style="top: 72%; left: 52%;">
+                    B
+                </div>
+                <!-- C: 控制器 (下管電池座底) -->
+                <div class="absolute hotspot-glow bg-red-600 hover:bg-red-700 text-white font-extrabold text-[10px] rounded-full w-6 h-6 flex items-center justify-center border-2 border-white shadow-md cursor-pointer transition-colors" style="top: 54%; left: 56%;">
+                    C
+                </div>
+                <!-- D: 動力鋰電池 (水壺架位置) -->
+                <div class="absolute hotspot-glow bg-red-600 hover:bg-red-700 text-white font-extrabold text-[10px] rounded-full w-6 h-6 flex items-center justify-center border-2 border-white shadow-md cursor-pointer transition-colors" style="top: 40%; left: 49%;">
+                    D
+                </div>
+                <!-- E: 後置馬達 (後輪花鼓) -->
+                <div class="absolute hotspot-glow bg-red-600 hover:bg-red-700 text-white font-extrabold text-[10px] rounded-full w-6 h-6 flex items-center justify-center border-2 border-white shadow-md cursor-pointer transition-colors" style="top: 58%; left: 78%;">
+                    E
+                </div>
+
+                <div class="absolute bottom-2 right-2 text-[7.5pt] text-slate-400 bg-white/95 border border-slate-100 px-2 py-1 rounded-md font-medium shadow-sm">
+                    ※ 圖示為安裝示意，實際位置可能因車款、尺寸與套件設計略有調整。
+                </div>
+            </div>
+
+            <!-- 右欄：D, E 組件說明 & 技術特點 -->
+            <div class="col-span-3 flex flex-col justify-between h-full">
+                <div class="text-[10pt] font-extrabold text-slate-400 uppercase tracking-wider mb-2 flex items-center gap-1.5">
+                    <i class="fa-solid fa-bolt text-red-600"></i> 動力與能效驅動
+                </div>
+                
+                <div class="space-y-2 flex-grow flex flex-col justify-between">
+                    <!-- D. 動力鋰電池 -->
+                    <div class="hover-trigger bg-white border border-slate-100 rounded-lg p-2.5 transition-all duration-200 relative pl-4 border-l-4 border-l-pink-500 shadow-sm">
+                        <div class="flex justify-between items-center mb-0.5">
+                            <strong class="text-sm font-bold text-slate-900">D. 動力鋰電池 (外掛下管)</strong>
+                            <span class="text-[9pt] font-extrabold bg-pink-500 text-white rounded-full w-4.5 h-4.5 flex items-center justify-center">D</span>
+                        </div>
+                        <p class="text-[8.5pt] text-slate-600 leading-snug">
+                            安裝於下管水壺孔位置，提供電力給系統與馬達，水壺外型低調美觀，方便拆卸充電。
+                        </p>
+                    </div>
+
+                    <!-- E. 後置馬達 -->
+                    <div class="hover-trigger bg-white border border-slate-100 rounded-lg p-2.5 transition-all duration-200 relative pl-4 border-l-4 border-l-purple-500 shadow-sm">
+                        <div class="flex justify-between items-center mb-0.5">
+                            <strong class="text-sm font-bold text-slate-900">E. 後置馬達 (輪轂馬達)</strong>
+                            <span class="text-[9pt] font-extrabold bg-purple-500 text-white rounded-full w-4.5 h-4.5 flex items-center justify-center">E</span>
+                        </div>
+                        <p class="text-[8.5pt] text-slate-600 leading-snug">
+                            安裝於後輪花鼓，提供動力輸出，具備高效率、低噪音、穩定可靠的特性，無阻力感。
+                        </p>
+                    </div>
+
+                    <!-- 系統優勢簡介 -->
+                    <div class="bg-gradient-to-br from-slate-900 to-slate-800 text-white rounded-lg p-2.5 shadow-md flex-grow flex flex-col justify-center">
+                        <div class="text-xs font-bold text-emerald-400 mb-1 flex items-center gap-1">
+                            <i class="fa-solid fa-circle-check"></i> Evelox 核心優勢
+                        </div>
+                        <ul class="text-[8pt] text-slate-300 space-y-1 font-medium">
+                            <li class="flex items-start gap-1"><span class="text-emerald-400">✔</span>雙邊力矩：起步平穩順暢，無頓挫感</li>
+                            <li class="flex items-start gap-1"><span class="text-emerald-400">✔</span>極簡外掛：不破壞原車結構與外觀</li>
+                            <li class="flex items-start gap-1"><span class="text-emerald-400">✔</span>極高防水：全天候無懼突發暴雨侵襲</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- 下半部：詳細銷售技術資訊區 -->
+        <div class="grid grid-cols-12 gap-4 mt-3 pt-3 border-t border-slate-200">
+            
+            <!-- 下左：驅動原理 -->
+            <div class="col-span-3 bg-slate-50 border border-slate-100 rounded-lg p-2.5 flex flex-col justify-between">
+                <div>
+                    <h3 class="text-xs font-black text-slate-900 mb-1.5 flex items-center gap-1">
+                        <i class="fa-solid fa-circle-question text-blue-600"></i> 電動輔助驅動原理 (力矩感應)
+                    </h3>
+                    <p class="text-[8.2pt] text-slate-600 leading-relaxed font-medium">
+                        當騎士踩踏時，力矩傳感器會即時偵測踩踏施力大小與方向，並將數據傳送至控制器。控制器依據預設的輔助模式與演算演算法，計算出對應的馬達輸出扭矩與功率，再驅動後置馬達提供動力。
+                    </p>
+                </div>
+                <div class="text-[8.2pt] text-emerald-600 font-bold mt-1.5 bg-emerald-50 border border-emerald-100 p-1.5 rounded">
+                    💡 「你出多少力，就幫你多少力」，感受來自你身體延伸的力量！
+                </div>
+            </div>
+
+            <!-- 下中：感應對比表格 -->
+            <div class="col-span-5 bg-white border border-slate-200 rounded-lg p-2 shadow-sm">
+                <h3 class="text-xs font-black text-slate-900 mb-1 flex items-center gap-1">
+                    <i class="fa-solid fa-arrows-left-right text-blue-600"></i> 力矩感應 vs 速度/踏頻感應
+                </h3>
+                <table class="w-full text-[7.8pt] text-left border-collapse">
+                    <thead>
+                        <tr class="bg-slate-100 text-slate-700 font-bold">
+                            <th class="p-1 pl-1.5 rounded-l">比較項目</th>
+                            <th class="p-1 text-blue-600">力矩感應 (本套件)</th>
+                            <th class="p-1 text-slate-500 rounded-r">速度/踏頻感應</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-100 text-slate-600 font-medium">
+                        <tr>
+                            <td class="p-1 font-bold text-slate-800">偵測依據</td>
+                            <td class="p-1 text-blue-600">踩踏施力大小（力矩）</td>
+                            <td class="p-1">踏頻或速度（轉速）</td>
+                        </tr>
+                        <tr>
+                            <td class="p-1 font-bold text-slate-800">輔助輸出</td>
+                            <td class="p-1 text-blue-600">依施力大小線性輸出</td>
+                            <td class="p-1">固定或階段性輸出</td>
+                        </tr>
+                        <tr>
+                            <td class="p-1 font-bold text-slate-800">起步感受</td>
+                            <td class="p-1 text-blue-600">自然、平順、不突兀</td>
+                            <td class="p-1">容易突兀或延遲</td>
+                        </tr>
+                        <tr>
+                            <td class="p-1 font-bold text-slate-800">爬坡表現</td>
+                            <td class="p-1 text-blue-600">力道越大，輔助越強</td>
+                            <td class="p-1">遇坡易不足或過度輸出</td>
+                        </tr>
+                        <tr>
+                            <td class="p-1 font-bold text-slate-800">續航效率</td>
+                            <td class="p-1 text-blue-600">精準輸出，較省電</td>
+                            <td class="p-1">容易過度耗電</td>
+                        </tr>
+                        <tr>
+                            <td class="p-1 font-bold text-slate-800">騎乘體驗</td>
+                            <td class="p-1 text-blue-600">接近人力騎乘，舒適操控</td>
+                            <td class="p-1">較機械感，操控較差</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- 下右：電機對比分析 -->
+            <div class="col-span-4 bg-white border border-slate-200 rounded-lg p-2 shadow-sm flex flex-col justify-between">
+                <h3 class="text-xs font-black text-slate-900 mb-1 flex items-center gap-1">
+                    <i class="fa-solid fa-code-compare text-blue-600"></i> 力矩感應後置馬達 vs 中置電機
+                </h3>
+                <div class="grid grid-cols-2 gap-2 text-[7.8pt] flex-grow">
+                    <!-- 後置馬達 -->
+                    <div class="bg-emerald-50/50 p-1.5 rounded border border-emerald-100 flex flex-col justify-between">
+                        <div class="font-bold text-emerald-700 border-b border-emerald-100 pb-0.5 mb-1">力矩感應後置馬達</div>
+                        <ul class="space-y-0.5 text-slate-600 font-medium">
+                            <li>🟢 <strong>更安靜：</strong>運轉噪音極低，更安靜。</li>
+                            <li>🟢 <strong>更經濟：</strong>維護成本更低，更簡單。</li>
+                            <li>🟢 <strong>更輕量：</strong>不給車架增加過度負擔。</li>
+                            <li>🟢 <strong>更兼容：</strong>適用多數車款，無規格限制。</li>
+                        </ul>
+                    </div>
+                    <!-- 中置電機 -->
+                    <div class="bg-rose-50/50 p-1.5 rounded border border-rose-100 flex flex-col justify-between">
+                        <div class="font-bold text-rose-700 border-b border-rose-100 pb-0.5 mb-1">中置電機</div>
+                        <ul class="space-y-0.5 text-slate-500 font-medium">
+                            <li>🔴 <strong>重量重：</strong>車架重心偏移，售價高。</li>
+                            <li>🔴 <strong>耗損大：</strong>傳動鏈條鏈輪磨損極快。</li>
+                            <li>🔴 <strong>維護難：</strong>結構高度整合，維修難度。</li>
+                            <li>🔴 <strong>難改裝：</strong>車架需特殊預留，相容性低。</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- 套件特色 & 適用情境 -->
+        <div class="grid grid-cols-12 gap-3 mt-3 items-center">
+            
+            <!-- 左下：套件特色 -->
+            <div class="col-span-7 bg-slate-50 border border-slate-100 rounded-lg p-2 flex items-center justify-between">
+                <div class="text-[8.5pt] font-black text-slate-800 whitespace-nowrap mr-2 border-r border-slate-200 pr-2">
+                    套件特色總結
+                </div>
+                <div class="grid grid-cols-5 gap-1.5 w-full text-[7.8pt] font-bold text-slate-700">
+                    <div class="flex items-center gap-1"><span class="text-blue-500"><i class="fa-solid fa-child"></i></span> 力矩感應</div>
+                    <div class="flex items-center gap-1"><span class="text-blue-500"><i class="fa-solid fa-volume-xmark"></i></span> 後置靜音馬達</div>
+                    <div class="flex items-center gap-1"><span class="text-blue-500"><i class="fa-solid fa-screwdriver-wrench"></i></span> 模組化設計</div>
+                    <div class="flex items-center gap-1"><span class="text-blue-500"><i class="fa-solid fa-plug"></i></span> 電池可拆</div>
+                    <div class="flex items-center gap-1"><span class="text-blue-500"><i class="fa-solid fa-gears"></i></span> 多種模式</div>
+                </div>
+            </div>
+
+            <!-- 右下：適用情境 -->
+            <div class="col-span-5 bg-slate-50 border border-slate-100 rounded-lg p-2 flex items-center justify-between">
+                <div class="text-[8.5pt] font-black text-slate-800 whitespace-nowrap mr-2 border-r border-slate-200 pr-2">
+                    適合各種情境
+                </div>
+                <div class="flex gap-2 w-full text-[7.8pt] font-bold text-slate-600 justify-around">
+                    <span class="bg-white px-2 py-0.5 rounded border border-slate-100 flex items-center gap-1">🚲 日常通勤</span>
+                    <span class="bg-white px-2 py-0.5 rounded border border-slate-100 flex items-center gap-1">⛰️ 爬坡挑戰</span>
+                    <span class="bg-white px-2 py-0.5 rounded border border-slate-100 flex items-center gap-1">🏕️ 長途旅行</span>
+                    <span class="bg-white px-2 py-0.5 rounded border border-slate-100 flex items-center gap-1">📦 載物代步</span>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- 頁尾宣告 -->
+        <footer class="flex justify-between items-center text-[7.5pt] text-slate-400 border-t border-slate-200 pt-2 mt-1">
+            <div>© 2026 Evelox System Tech Co., Ltd. 版權所有</div>
+            <div class="flex gap-4 font-bold text-slate-500">
+                <span><i class="fa-solid fa-gauge-high text-emerald-500"></i> 高響應：&lt; 10ms</span>
+                <span><i class="fa-solid fa-droplet text-blue-500"></i> 防水等級：IP65 級</span>
+                <span><i class="fa-solid fa-bolt text-amber-500"></i> 輸出：智慧線性變頻</span>
+            </div>
+            <div>※ 本示意圖與說明僅供參考，請依實際產品規格與安裝說明為準。</div>
+        </footer>
+
+    </div>
+
+</body>
+</html>
